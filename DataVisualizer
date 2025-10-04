@@ -1,0 +1,91 @@
+import java.util.Scanner;
+import java.util.ArrayList;
+
+public class DataVisualizer 
+{
+   public static void main(String[] args) 
+   {
+      Scanner scnr = new Scanner(System.in);
+      
+      // Prompt for title // 
+      System.out.println("Enter a title for the data: ");
+      String title = scnr.nextLine();
+      System.out.println("You entered: " + title + "\n");
+      
+      // prompt for column headers // 
+         // col 1 // 
+      System.out.println("Enter the column 1 header:");
+      String col1 = scnr.nextLine();
+      System.out.println("You entered: " + col1 + "\n");
+         // col 2 // 
+      System.out.println("Enter the column 2 header:");
+      String col2 = scnr.nextLine(); 
+      System.out.println("You entered: " + col2 + "\n");
+     
+      // data input and storage // 
+      ArrayList<String> labels = new ArrayList<>();
+      ArrayList<Integer> values = new ArrayList<>();
+      
+      // error checking // 
+      while (true) 
+      {
+            System.out.println("Enter a data point (-1 to stop input):");
+            String input = scnr.nextLine();
+            if (input.equals("-1")) break;
+            int commaCount = input.length() - input.replace(",", "").length();
+            if (commaCount == 0) 
+            {
+                System.out.println("Error: No comma in string.\n");
+                continue;
+            } 
+            else if (commaCount > 1) 
+            {
+                System.out.println("Error: Too many commas in input.\n");
+                continue;
+            }
+
+            String[] parts = input.split(",");
+            String label = parts[0].trim();
+            String valuePart = parts[1].trim();
+
+            try 
+            {
+                int value = Integer.parseInt(valuePart);
+                labels.add(label);
+                values.add(value);
+                System.out.println("Data string: " + label);
+                System.out.println("Data integer: " + value + "\n");
+            } 
+            
+            catch (NumberFormatException e) 
+            {
+                System.out.println("Error: Comma not followed by an integer.\n");
+            }
+        }
+
+      System.out.printf("%33s%n", title);
+      System.out.printf("%-20s|%23s%n", col1, col2);
+      System.out.println("--------------------------------------------");
+
+        for (int i = 0; i < labels.size(); i++) 
+        {
+            System.out.printf("%-20s|%23d%n", labels.get(i), values.get(i));
+        }
+
+        System.out.println();
+
+        // display data table // 
+        for (int i = 0; i < labels.size(); i++) 
+        {
+            System.out.printf("%20s ", labels.get(i));
+            for (int j = 0; j < values.get(i); j++) 
+            {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+    }
+}
+      
+
+ 
